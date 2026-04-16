@@ -257,6 +257,16 @@
   # Allow unfree Software
   nixpkgs.config.allowUnfree = true;
 
+  # x64_v3 Fixes
+  nixpkgs.overlays = [
+    (final: prev: {
+      assimp = prev.assimp.overrideAttrs (old: {
+        NIX_CFLAGS_COMPILE =
+          (old.NIX_CFLAGS_COMPILE or "") + " -ffp-contract=on";
+      });
+    })
+  ];
+
   # Enable Flatpak
   services.flatpak.enable = true;
 

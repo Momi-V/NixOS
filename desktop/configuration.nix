@@ -253,8 +253,9 @@
   # Allow unfree Software
   nixpkgs.config.allowUnfree = true;
 
-  # x64_v3 Fixes
+  # Overlays
   nixpkgs.overlays = [
+    # x64_v3 Fixes
     (final: prev: {
       # https://github.com/assimp/assimp/issues/6342
       assimp = prev.assimp.overrideAttrs (old: {

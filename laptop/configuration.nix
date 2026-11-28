@@ -185,7 +185,7 @@
       amdgpu_top btop fastfetch screen mission-center krename
       btrfs-assistant kdePackages.filelight kdePackages.plasma-vault
       kdePackages.kcalc kdePackages.kcharselect kdePackages.skanpage meld
-      virt-manager docker-compose distroshelf easyeffects
+      docker-compose distroshelf easyeffects
       cemu winetricks mangohud openssl
       optiscaler-client
     ];
@@ -217,6 +217,7 @@
   nixpkgs.config.allowUnfree = true;
 
   # Virtualization
+  programs.virt-manager.enable = true;
   #virtualisation.libvirtd.enable = true;
   #virtualisation.libvirtd.qemu.swtpm.enable = true;
   #virtualisation.spiceUSBRedirection.enable = true;

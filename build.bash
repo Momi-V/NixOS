@@ -1,3 +1,3 @@
 #!/bin/bash
 
-sudo nixos-rebuild build --keep-going --flake ./desktop/#EmberFlake
+sudo nh os build -R --keep-going ./desktop/#EmberFlake

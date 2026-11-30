@@ -179,7 +179,8 @@
     extraGroups = [ "wheel" "libvirtd" "cdrom" "video" "render" ]; # Enable ‘sudo’ for the user.
     packages = with pkgs; [
       bitwarden-desktop nextcloud-client protonmail-bridge-gui rnote
-      chromium firefox discord signal-desktop jellyfin-desktop spotify vlc
+      chromium firefox jellyfin-desktop spotify vlc
+      discord signal-desktop element-desktop
       github-desktop libreoffice thunderbird onlyoffice-desktopeditors
       blender davinci-resolve-studio moonlight-qt
       amdgpu_top btop fastfetch screen mission-center krename

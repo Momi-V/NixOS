@@ -263,6 +263,12 @@
           (old.NIX_CFLAGS_COMPILE or "") + " -ffp-contract=on";
       });
 
+      # djpeg12-shared-3x2-float-prog-cmp
+      libjpeg_turbo = prev.libjpeg_turbo.overrideAttrs (old: {
+        NIX_CFLAGS_COMPILE =
+          (old.NIX_CFLAGS_COMPILE or "") + " -ffp-contract=on";
+      });
+
       # https://github.com/godotengine/godot/issues/91217
       # https://github.com/godotengine/godot/pull/95158
       embree = prev.embree.overrideAttrs (old: {

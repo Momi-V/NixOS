@@ -268,7 +268,7 @@
     btrfs-progs compsize e2fsprogs exfatprogs ntfsprogs-plus xfsprogs
     wineWow64Packages.stableFull
     hunspell hunspellDicts.de_DE hunspellDicts.en_US-large
-    kwin-type
+    kwin-type wl-clipboard
   ];
 
   # List services that you want to enable:

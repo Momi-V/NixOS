@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, os-unstable, optiscaler-client, ... }:
+{ config, lib, pkgs, os-unstable, optiscaler-client, kwin-type, ... }:
 
 {
   imports =
@@ -237,6 +237,7 @@
     kdePackages.plasma-keyboard kdePackages.qtvirtualkeyboard
     wineWow64Packages.stableFull
     hunspell hunspellDicts.de_DE hunspellDicts.en_US-large
+    kwin-type
   ];
 
   # List services that you want to enable:

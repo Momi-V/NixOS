@@ -17,6 +17,10 @@ stdenv.mkDerivation (finalAttrs: {
     hash = "sha256-LxJlIVJAIZONicxnnnOeNemnaccwuPbgrGKV1Poq7aQ=";
   };
 
+  # Send newline characters as Return key events. Some clients (notably VNC viewers)
+  # drop newlines from EIS text input because they have no keysym.
+  patches = [ ./newline-return.patch ];
+
   nativeBuildInputs = [ pkg-config ];
   buildInputs = [
     dbus

@@ -1,0 +1,38 @@
+--- a/kwin-type.c
++++ b/kwin-type.c
+@@ -13,6 +13,26 @@
+ #include <string.h>
+ #include <unistd.h>
+ 
++static void send_text(struct ei_device *device, const char *text, size_t length)
++{
++	size_t start = 0;
++
++	for (size_t i = 0; i < length; i++) {
++		if (text[i] != '\n')
++			continue;
++		size_t end = i;
++		if (end > start && text[end - 1] == '\r')
++			end--;
++		if (end > start)
++			ei_device_text_utf8_with_length(device, text + start, end - start);
++		ei_device_text_keysym(device, 0xff0d /* XKB_KEY_Return */, true);
++		ei_device_text_keysym(device, 0xff0d, false);
++		start = i + 1;
++	}
++	if (length > start)
++		ei_device_text_utf8_with_length(device, text + start, length - start);
++}
++
+ int main(int argc, char **argv)
+ {
+ 	dbus_int32_t capabilities = 1, cookie;
+@@ -89,7 +109,7 @@
+ 						if (feof(stdin) || length - chunk == 3)
+ 							errx(1, "stdin must be valid UTF-8");
+ 					}
+-					ei_device_text_utf8_with_length(device, text, chunk);
++					send_text(device, text, chunk);
+ 					ei_device_frame(device, ei_now(ei));
+ 					length -= chunk;
+ 					memmove(text, text + chunk, length);

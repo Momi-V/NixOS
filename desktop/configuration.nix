@@ -277,6 +277,15 @@
           "-DEMBREE_ISA_SSE42=OFF"
         ];
       });
+
+      python314 = prev.python314.override {
+        packageOverrides = pyFinal: pyPrev: {
+          scipy = pyPrev.scipy.overrideAttrs (old: {
+            NIX_CFLAGS_COMPILE =
+              (old.NIX_CFLAGS_COMPILE or "") + " -ffp-contract=on";
+          });
+        };
+      };
     })
   ];
 

@@ -170,8 +170,8 @@
   };
   environment.shellAliases = {
     nixconf = "sudo nano /etc/nixos/configuration.nix";
-    nixrb = "sudo nixos-rebuild switch";
-    nixfrb = "sudo nixos-rebuild boot --upgrade-all --install-bootloader";
+    nhs = "nh os switch";
+    nhb = "nh os boot --install-bootloader";
     xfind = "find -xdev -iname";
     uptime = "${pkgs.procps}/bin/uptime";
   };
@@ -263,7 +263,7 @@
     nano vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     curl dig wget
     htop cifs-utils distrobox lm_sensors nethogs
-    git sbctl nix-search-cli rocmPackages.rocminfo
+    git sbctl nh rocmPackages.rocminfo
     gparted-full kdePackages.partitionmanager
     btrfs-progs compsize e2fsprogs exfatprogs ntfsprogs-plus xfsprogs
     wineWow64Packages.stableFull

@@ -278,6 +278,10 @@
         ];
       });
 
+      zopfli = prev.zopfli.overrideAttrs (old: {
+        patches = (old.patches or []) ++ [ ./modules/zopfli-unaligned-getmatch.patch ];
+      });
+
       python314 = prev.python314.override {
         packageOverrides = pyFinal: pyPrev: {
           scipy = pyPrev.scipy.overrideAttrs (old: {

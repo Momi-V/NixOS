@@ -4,7 +4,6 @@
   inputs = {
     nixpkgs.url  = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
-    optiscaler-client.url = "github:Optiscaler-Client/Optiscaler-Client";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     kwin-type = {
       url = "path:../kwin-type";
@@ -12,7 +11,7 @@
     };
   };
 
-  outputs = { self, nixpkgs, unstable, optiscaler-client, chaotic, kwin-type }:
+  outputs = { self, nixpkgs, unstable, chaotic, kwin-type }:
     let
       system = "x86_64-linux";
 
@@ -37,7 +36,6 @@
         # so import of unstable NixOS modules by path works.
         specialArgs = {
           os-unstable = unstable;
-          optiscaler-client = optiscaler-client.packages.${system}.default;
           kwin-type = kwin-type.packages.${system}.default;
         };
       };

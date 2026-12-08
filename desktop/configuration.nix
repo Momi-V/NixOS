@@ -2,7 +2,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, os-unstable, optiscaler-client, kwin-type, ... }:
+{ config, lib, pkgs, os-unstable, kwin-type, ... }:
 
 {
   imports =
@@ -220,7 +220,6 @@
       kdePackages.kcalc kdePackages.kcharselect kdePackages.skanpage meld
       docker-compose distroshelf easyeffects
       cemu winetricks mangohud openssl
-      optiscaler-client
     ];
   };
 

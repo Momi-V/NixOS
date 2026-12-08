@@ -57,7 +57,6 @@
   # $ nix search wget
   environment.systemPackages = with pkgs; [
     curl wget dnsutils
-    docker-compose
     git
   ];
 

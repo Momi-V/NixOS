@@ -97,7 +97,7 @@
   environment.systemPackages = with pkgs; [
     nano vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     curl wget dnsutils
-    docker-compose htop
+    htop
     git nix-search-cli
   ];
 

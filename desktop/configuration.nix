@@ -234,26 +234,6 @@
 
   # Overlays
   nixpkgs.overlays = [
-    # TEMP: PR #598219 (nextcloud-client Qt 6.12.1 fix), merged 2026-12-06.
-    # Remove once the nixos-26.11 channel includes it — the guard already
-    # disables it automatically, so leaving it in place is harmless.
-    (final: prev:
-      let
-        upstreamHasPatch = prev.lib.any
-          (p: builtins.isAttrs p && (p.name or "") == "nextcloud-qt6.12.1-support.patch")
-          (prev.nextcloud-client.patches or [ ]);
-      in
-      {
-        nextcloud-client = prev.nextcloud-client.overrideAttrs (old: {
-          patches = (old.patches or [ ]) ++ prev.lib.optional (!upstreamHasPatch)
-            (prev.fetchpatch2 {
-              name = "nextcloud-qt6.12.1-support.patch";
-              url = "https://github.com/nextcloud/desktop/commit/92686eb1eb2a2ae93170808338141e3d5823b13e.diff?full_index=1";
-              hash = "sha256-jYsh5+1kuWnPPVi0B1kOnjEGIAdiod1/shb8nFb4SB0=";
-            });
-        });
-      })
-
     (final: prev: {
       # Prefer kernel ntfs driver over ntfs-3g.
       ntfs3g = prev.ntfs3g.overrideAttrs (old: {

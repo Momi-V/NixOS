@@ -46,6 +46,25 @@
     ACTION=="add|change", SUBSYSTEM=="powercap", KERNEL=="intel-rapl*", RUN+="${pkgs.coreutils}/bin/chmod a+r /sys/%p/energy_uj"
   '';
 
+  # Use in Kernel NTFS
+  services.udisks2 = {
+    enable = true;
+    settings = {
+      "udisks2.conf" = {
+        defaults = {
+          encryption = "luks2";
+          ntfs_driver = "ntfs";
+        };
+        udisks2 = {
+          modules = [
+            "*"
+          ];
+          modules_load_preference = "ondemand";
+        };
+      };
+    };
+  };
+
   # Caps for Mission-Center nethog use
   security.wrappers.nethogs = {
     source = "${pkgs.nethogs}/bin/nethogs";
@@ -231,19 +250,6 @@
     max-jobs = 16;
     cores = 16;
   };
-
-  # Overlays
-  nixpkgs.overlays = [
-    (final: prev: {
-      # Prefer kernel ntfs driver over ntfs-3g.
-      ntfs3g = prev.ntfs3g.overrideAttrs (old: {
-        postInstall = builtins.replaceStrings
-          [ "ln -sv mount.ntfs-3g $out/sbin/mount.ntfs" ]
-          [ "" ]
-          (old.postInstall or "");
-      });
-    })
-  ];
 
   # Allow unfree Software
   nixpkgs.config.allowUnfree = true;

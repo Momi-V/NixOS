@@ -111,6 +111,7 @@
   programs.kdeconnect.enable = true;
   programs.dconf.enable = true;
   programs.k3b.enable = true;
+  programs.kde-pim.enable = false;
 
   # XDG Portals (Screenshare, etc.)
   xdg.portal = {

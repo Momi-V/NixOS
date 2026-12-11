@@ -6,7 +6,7 @@
     unstable.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     kwin-type = {
-      url = "path:../kwin-type";
+      url = "path:./modules/kwin-type";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };

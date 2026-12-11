@@ -88,7 +88,7 @@
     allowReboot = true;
     upgrade = false;
     operation = "boot";
-    flake = "path:/etc/nixos";
+    flake = "path:$(readlink -f /etc/nixos)";
   };
 
   nix.optimise = {

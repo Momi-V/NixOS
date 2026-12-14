@@ -239,7 +239,7 @@
     git sbctl nh rocmPackages.rocminfo
     gparted-full kdePackages.partitionmanager
     btrfs-progs compsize e2fsprogs exfatprogs ntfsprogs-plus xfsprogs
-    kdePackages.plasma-keyboard kdePackages.qtvirtualkeyboard
+    kdePackages.plasma-keyboard
     wineWow64Packages.stableFull
     hunspell hunspellDicts.de_DE hunspellDicts.en_US-large
     kwin-type wl-clipboard

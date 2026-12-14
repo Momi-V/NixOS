@@ -1,7 +1,11 @@
 #!/bin/bash
 
-curl -o /etc/nixos/configuration.nix https://raw.githubusercontent.com/Momi-V/NixOS/refs/heads/main/pangolin/configuration.nix
-nixos-rebuild switch --upgrade-all --install-bootloader
+git clone https://github.com/Momi-V/NixOS.git
+mv /etc/nixos/ ./nixos.bak
+ln -s /root/NixOS/pangolin/ /etc/nixos
+nix-channel --remove nixos
+
+nixos-rebuild switch --flake=.#pangolin --upgrade-all --install-bootloader --option "experimental-features" "nix-command flakes"
 
 mkdir /var/pangolin
 cd /var/pangolin
@@ -14,18 +18,14 @@ git config --global user.name "$NAME"
 
 git init
 
-wget -O dyndns.bash "https://raw.githubusercontent.com/Momi-V/NixOS/refs/heads/main/pangolin/dyndns.bash" && chmod +x ./dyndns.bash
 wget -O installer "https://github.com/fosrl/pangolin/releases/latest/download/installer_linux_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')" && chmod +x ./installer
 
-read -p "DynDNS Domain: " ZONE
 read -p "Auth Token: " TK
 
-cat <<EOL > .dyndns.env
-ZONE=( $ZONE )
-TK=$TK
+cat <<EOL > domain.key
+$TK
 EOL
 
-./dyndns.bash
 ./installer
 
 git add --all

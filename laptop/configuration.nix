@@ -206,7 +206,7 @@
       btrfs-assistant kdePackages.filelight kdePackages.plasma-vault
       kdePackages.kcalc kdePackages.kcharselect kdePackages.skanpage meld
       distroshelf easyeffects tail-tray
-      cemu winetricks mangohud openssl
+      cemu winetricks mangohud
     ];
   };
 
@@ -234,8 +234,8 @@
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
     nano vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
-    curl dig wget
-    htop cifs-utils distrobox lm_sensors nethogs
+    curl dig wget openssl
+    htop cifs-utils distrobox lm_sensors nethogs rar
     git sbctl nh rocmPackages.rocminfo
     gparted-full kdePackages.partitionmanager
     btrfs-progs compsize e2fsprogs exfatprogs ntfsprogs-plus xfsprogs

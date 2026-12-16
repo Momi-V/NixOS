@@ -9,6 +9,10 @@
       url = "path:./modules/kwin-type";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixpkgs-btrfs-assistant = {
+      url = "github:NixOS/nixpkgs/pull/582450/head";
+      flake = false;
+    };
   };
 
   outputs = { self, nixpkgs, unstable, chaotic, kwin-type }:

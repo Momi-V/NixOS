@@ -16,9 +16,14 @@
       system = "x86_64-linux";
 
       # Keep old channel-era API: `pkgs.unstable.<pkg>`
-      unstable-override = {
+      # Unstable is a separate nixpkgs instance, inherit the main instance config.
+      # packageOverrides is dropped to avoid recursion.
+      unstable-override = { config, ... }: {
         nixpkgs.config.packageOverrides = pkgs: {
-          unstable = unstable.legacyPackages.${system};
+          unstable = import unstable {
+            inherit system;
+            config = removeAttrs config.nixpkgs.config [ "packageOverrides" ];
+          };
         };
       };
     in

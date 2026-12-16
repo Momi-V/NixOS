@@ -9,13 +9,13 @@
       url = "path:./modules/kwin-type";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    nixpkgs-btrfs-assistant = {
+    btrfs-assistant-pr = {
       url = "github:NixOS/nixpkgs/pull/582450/head";
       flake = false;
     };
   };
 
-  outputs = { self, nixpkgs, unstable, chaotic, kwin-type }:
+  outputs = { self, nixpkgs, unstable, chaotic, kwin-type, btrfs-assistant-pr }:
     let
       system = "x86_64-linux";
 
@@ -46,6 +46,7 @@
         specialArgs = {
           os-unstable = unstable;
           kwin-type = kwin-type.packages.${system}.default;
+          btrfs-assistant-pr = btrfs-assistant-pr;
         };
       };
     };

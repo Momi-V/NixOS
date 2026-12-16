@@ -237,7 +237,7 @@
       github-desktop libreoffice thunderbird onlyoffice-desktopeditors
       blender davinci-resolve-studio moonlight-qt unstable.protonup-qt
       amdgpu_top btop fastfetch screen mission-center krename
-      btrfs-assistant kdePackages.filelight kdePackages.plasma-vault
+      kdePackages.filelight kdePackages.plasma-vault
       kdePackages.kcalc kdePackages.kcharselect kdePackages.skanpage meld
       distroshelf easyeffects
       cemu winetricks mangohud
@@ -280,7 +280,6 @@
 
   # List services that you want to enable:
   # Btrfs scrub
-  programs.btrfs-assistant.enable = true;
   services.btrfs.autoScrub = {
     enable = true;
     interval = "monthly";
@@ -288,6 +287,10 @@
   };
 
   # Snapper config
+  programs.btrfs-assistant = {
+    enable = true;
+    package = pkgs.callPackage "${btrfs-assistant-pr}/pkgs/by-name/bt/btrfs-assistant/package.nix" {};
+  };
   services.snapper.persistentTimer = true;
   services.snapper.configs = {
     home = {

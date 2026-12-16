@@ -232,7 +232,7 @@
     packages = with pkgs; [
       bitwarden-desktop nextcloud-client protonmail-bridge-gui rnote
       chromium firefox jellyfin-desktop spotify vlc
-      discord signal-desktop element-desktop
+      unstable.discord signal-desktop element-desktop
       github-desktop libreoffice thunderbird onlyoffice-desktopeditors
       blender davinci-resolve-studio moonlight-qt unstable.protonup-qt
       amdgpu_top btop fastfetch screen mission-center krename

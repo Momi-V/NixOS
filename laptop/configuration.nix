@@ -202,7 +202,7 @@
       bitwarden-desktop nextcloud-client protonmail-bridge-gui rnote
       chromium firefox jellyfin-desktop spotify vlc
       discord signal-desktop element-desktop
-      github-desktop libreoffice thunderbird onlyoffice-desktopeditors
+      github-desktop libreoffice thunderbird euro-office-desktopeditors
       blender davinci-resolve-studio moonlight-qt
       amdgpu_top btop fastfetch screen mission-center krename
       kdePackages.filelight kdePackages.plasma-vault

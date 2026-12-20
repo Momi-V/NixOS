@@ -1,0 +1,58 @@
+{ config, lib, pkgs, ... }:
+
+{
+  nix.settings.system-features = [ "gccarch-x86-64-v3" "gccarch-x86-64-v2" "gccarch-x86-64" ];
+
+  networking.hostName = "lxc-builder";
+
+  # Set your time zone.
+  time.timeZone = "Europe/Berlin";
+
+  # General user environment
+  environment.variables = {
+    NIXPKGS_ALLOW_UNFREE = 1;
+  };
+  environment.shellAliases = {
+    nixconf = "sudo nano /etc/nixos/configuration.nix";
+    nhs = "nh os switch";
+    nhb = "nh os boot --install-bootloader";
+    xfind = "find -xdev -iname";
+    uptime = "${pkgs.procps}/bin/uptime";
+  };
+
+  # Nix internal Options
+  nix.settings = {
+    # Nix Experimental
+    experimental-features = [ "nix-command" "flakes" ];
+    # Nix Limit parallel build
+    max-jobs = 16;
+    cores = 32;
+  };
+
+  # Pretty Builds
+  programs.nh.enable = true;
+
+  # Enable cron service
+  services.cron = {
+    enable = true;
+    systemCronJobs = [
+      "@reboot root . /etc/profile; umount -l /proc/sys; umount -l /proc/meminfo"
+    ];
+  };
+
+  environment.systemPackages = with pkgs; [
+    vim nano # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
+    wget curl
+    htop btop
+    git screen tmux
+  ];
+
+  # FHS compatibility
+  #services.envfs.enable = true;
+  #programs.nix-ld.enable = true;
+
+  # Enable the OpenSSH daemon.
+  services.openssh.enable = true;
+
+  system.stateVersion = "25.05";
+}

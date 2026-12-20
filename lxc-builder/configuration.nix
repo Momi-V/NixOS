@@ -25,9 +25,12 @@
     # Nix Experimental
     experimental-features = [ "nix-command" "flakes" ];
     # Nix Limit parallel build
-    max-jobs = 16;
+    max-jobs = 4;
     cores = 32;
   };
+
+  # Allow unfree Software
+  nixpkgs.config.allowUnfree = true;
 
   # Pretty Builds
   programs.nh.enable = true;

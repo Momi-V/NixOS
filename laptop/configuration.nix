@@ -281,7 +281,6 @@
   local.snbkBackup = {
     enable = true;
     image = "/mnt/net/Backup/btrfs/AshFlake.btrfs";
-    label = "AshFlake";
     schedule = "Sun *-*-* 04:00:00";
 
     configs.home = {

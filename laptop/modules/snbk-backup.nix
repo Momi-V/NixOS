@@ -3,9 +3,7 @@
 let
   cfg = config.local.snbkBackup;
 
-  targetPathFor = name: c:
-    if c.targetPath != null then c.targetPath
-    else "${cfg.mountPoint}/${cfg.label}/${name}";
+  targetPathFor = name: "${cfg.mountPoint}/${name}";
 
   backupConfigFor = name: c:
     {
@@ -13,7 +11,7 @@ let
       target-mode = "local";
       automatic = false;
       source-path = c.sourcePath;
-      target-path = targetPathFor name c;
+      target-path = targetPathFor name;
     }
     // lib.optionalAttrs (c.sendCompressedData != null) {
       send-compressed-data = c.sendCompressedData;
@@ -28,7 +26,7 @@ let
   configNames = lib.attrNames cfg.configs;
 
   targetDirCommands = lib.concatMapStringsSep "\n"
-    (name: "${pkgs.coreutils}/bin/install -d -m 0755 ${lib.escapeShellArg (targetPathFor name cfg.configs.${name})}")
+    (name: "${pkgs.coreutils}/bin/install -d -m 0755 ${lib.escapeShellArg (targetPathFor name)}")
     configNames;
 
   backupScript = pkgs.writeShellScript "snbk-backup" ''
@@ -37,18 +35,15 @@ let
     img=${lib.escapeShellArg cfg.image}
     mnt=${lib.escapeShellArg cfg.mountPoint}
 
-    loop=""
     cleanup() {
       rc=$?
       set +e
       if ${pkgs.util-linux}/bin/mountpoint -q "$mnt"; then
         ${pkgs.util-linux}/bin/umount "$mnt"
       fi
-      if [ -n "$loop" ]; then
-        ${pkgs.util-linux}/bin/losetup -d "$loop"
-      fi
       exit "$rc"
     }
+
     if [ ! -f "$img" ]; then
       echo "snbk backup image not found: $img" >&2
       exit 1
@@ -60,11 +55,9 @@ let
     fi
 
     ${pkgs.coreutils}/bin/mkdir -p "$mnt"
-
     trap cleanup EXIT
 
-    loop=$(${pkgs.util-linux}/bin/losetup --find --show --direct-io=off "$img")
-    ${pkgs.util-linux}/bin/mount -t btrfs -o noatime "$loop" "$mnt"
+    ${pkgs.util-linux}/bin/mount -t btrfs -o noatime "$img" "$mnt"
 
     ${targetDirCommands}
 
@@ -95,12 +88,6 @@ in
       description = "Temporary mount point for the btrfs image during a backup run.";
     };
 
-    label = lib.mkOption {
-      type = lib.types.str;
-      default = config.networking.hostName;
-      description = "Directory name under mountPoint for this host's backup configs.";
-    };
-
     schedule = lib.mkOption {
       type = lib.types.str;
       default = "Sun *-*-* 04:00:00";
@@ -114,15 +101,6 @@ in
             type = lib.types.str;
             example = "/home";
             description = "Snapper config's subvolume path (the JSON source-path).";
-          };
-
-          targetPath = lib.mkOption {
-            type = lib.types.nullOr lib.types.str;
-            default = null;
-            description = ''
-              Optional explicit snbk target-path. Defaults to
-              <mountPoint>/<label>/<config-name>.
-            '';
           };
 
           sendCompressedData = lib.mkOption {
@@ -157,7 +135,7 @@ in
       }
     ];
 
-    environment.systemPackages = [ pkgs.snapper pkgs.btrfs-progs pkgs.jq ];
+    environment.systemPackages = [ pkgs.snapper pkgs.btrfs-progs ];
 
     # snbk reads /etc/snapper/backup-configs/<name>.json.
     environment.etc = lib.mapAttrs' (name: c:

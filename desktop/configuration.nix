@@ -9,6 +9,7 @@
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
       "${btrfs-assistant-pr}/nixos/modules/programs/btrfs-assistant.nix"
+      ./modules/snbk-backup.nix
     ];
 
   # Use the systemd-boot EFI boot loader.
@@ -304,6 +305,17 @@
       TIMELINE_LIMIT_MONTHLY = 0;
       TIMELINE_LIMIT_QUARTERLY = 0;
       TIMELINE_LIMIT_YEARLY = 0;
+    };
+  };
+
+  # snbk backup
+  local.snbkBackup = {
+    enable = true;
+    image = "/home/momi/net/Backup/btrfs/EmberFlake.btrfs";
+    schedule = "Sun *-*-* 04:00:00";
+
+    configs.home = {
+      sourcePath = "/home";
     };
   };
 

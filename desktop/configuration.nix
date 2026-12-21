@@ -210,12 +210,9 @@
   };
   # Model Share mount
   fileSystems."/mnt/models" = {
-    device = "//truenas.lan/net/Desktop/unsloth";
-    fsType = "cifs";
+    device = "truenas.lan:/mnt/bigSpin/net/Desktop/unsloth";
+    fsType = "nfs";
     options = [
-      "credentials=/home/momi/netsmb.login"
-      "noperm"
-      "mfsymlinks"
       "x-systemd.automount,_netdev,nofail,x-systemd.idle-timeout=60,x-systemd.mount-timeout=15"
     ];
   };

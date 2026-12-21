@@ -208,6 +208,17 @@
       "x-systemd.automount,_netdev,nofail,x-systemd.idle-timeout=60,x-systemd.mount-timeout=15"
     ];
   };
+  # Model Share mount
+  fileSystems."/mnt/models" = {
+    device = "//truenas.lan/net/Desktop/unsloth";
+    fsType = "cifs";
+    options = [
+      "credentials=/home/momi/netsmb.login"
+      "noperm"
+      "mfsymlinks"
+      "x-systemd.automount,_netdev,nofail,x-systemd.idle-timeout=60,x-systemd.mount-timeout=15"
+    ];
+  };
 
   # Enable Steam and related services
   programs.steam = {

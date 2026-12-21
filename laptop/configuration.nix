@@ -207,7 +207,7 @@
       amdgpu_top btop fastfetch screen mission-center krename
       kdePackages.filelight kdePackages.plasma-vault
       kdePackages.kcalc kdePackages.kcharselect kdePackages.skanpage meld
-      distroshelf easyeffects tail-tray
+      distroshelf easyeffects tail-tray kdePackages.krdc
       cemu winetricks mangohud
     ];
   };

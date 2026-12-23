@@ -257,6 +257,9 @@
   # Allow unfree Software
   nixpkgs.config.allowUnfree = true;
 
+  # Enable Flatpak
+  services.flatpak.enable = true;
+
   # Virtualization
   programs.virt-manager.enable = true;
   virtualisation.libvirtd.enable = true;

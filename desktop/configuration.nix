@@ -232,7 +232,7 @@
     uid = 1000;
     extraGroups = [ "wheel" "libvirtd" "moonshine" "input" "uinput" "video" "render" ]; # Enable ‘sudo’ for the user.
     packages = with pkgs; [
-      bitwarden-desktop nextcloud-client protonmail-bridge-gui rnote
+      unstable.bitwarden-desktop nextcloud-client protonmail-bridge-gui rnote
       chromium firefox jellyfin-desktop spotify vlc
       discord signal-desktop element-desktop
       github-desktop libreoffice thunderbird euro-office-desktopeditors

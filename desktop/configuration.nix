@@ -292,6 +292,10 @@
             NIX_CFLAGS_COMPILE =
               (old.NIX_CFLAGS_COMPILE or "") + " -ffp-contract=on";
           });
+          afdko = pyPrev.afdko.overrideAttrs (old: {
+            NIX_CFLAGS_COMPILE =
+              (old.NIX_CFLAGS_COMPILE or "") + " -ffp-contract=on";
+          });
         };
       };
     })

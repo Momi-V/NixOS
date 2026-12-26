@@ -24,6 +24,9 @@
   nix.settings = {
     # Nix Experimental
     experimental-features = [ "nix-command" "flakes" ];
+    # Protect Bootstrap
+    keep-outputs = true;
+    keep-derivations = true;
     # Nix Limit parallel build
     max-jobs = 4;
     cores = 32;
@@ -56,6 +59,30 @@
 
   # Enable the OpenSSH daemon.
   services.openssh.enable = true;
+
+  # Nix stuff
+  system.autoUpgrade = {
+    enable = true;
+    dates = "weekly";
+    persistent = true;
+    allowReboot = false;
+    upgrade = false;
+    operation = "boot";
+    flake = "path:$(readlink -f /etc/nixos)";
+  };
+
+  nix.optimise = {
+    automatic = true;
+    dates = [ "weekly" ];
+    persistent = true;
+  };
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    persistent = true;
+    options = "--delete-older-than 30d";
+  };
 
   system.stateVersion = "25.05";
 }

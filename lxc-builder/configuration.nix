@@ -14,8 +14,8 @@
   };
   environment.shellAliases = {
     nixconf = "sudo nano /etc/nixos/configuration.nix";
-    nhs = "nh os switch";
-    nhb = "nh os boot --install-bootloader";
+    nhs = "nh os switch -R";
+    nhb = "nh os boot -R --install-bootloader";
     xfind = "find -xdev -iname";
     uptime = "${pkgs.procps}/bin/uptime";
   };

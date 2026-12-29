@@ -85,6 +85,7 @@
   };
 
   # Serve Nix Cache
+  nix.settings.allowed-users = [ "harmonia" ];
   services.harmonia.cache = {
     enable = true;
   };

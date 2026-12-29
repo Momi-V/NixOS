@@ -89,13 +89,10 @@
   services.harmonia.cache = {
     enable = true;
   };
-  services.caddy = {
-    enable = true;
-    openFirewall = true;
-    virtualHosts."http://lxc-builder.lan".extraConfig = ''
-      reverse_proxy 127.0.0.1:5000
-    '';
-  };
+
+  # Open ports in the firewall.
+  networking.firewall.allowedTCPPorts = [ 5000 ];
+  #networking.firewall.allowedUDPPorts = [ ... ];
 
   system.stateVersion = "25.05";
 }

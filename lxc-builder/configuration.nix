@@ -92,8 +92,7 @@
   services.caddy = {
     enable = true;
     openFirewall = true;
-    virtualHosts."lxc-builder.lan".extraConfig = ''
-      tls internal
+    virtualHosts."http://lxc-builder.lan".extraConfig = ''
       reverse_proxy 127.0.0.1:5000
     '';
   };

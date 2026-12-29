@@ -93,6 +93,7 @@
     enable = true;
     openFirewall = true;
     virtualHosts."lxc-builder.lan".extraConfig = ''
+      tls internal
       reverse_proxy 127.0.0.1:5000
     '';
   };

@@ -84,5 +84,20 @@
     options = "--delete-older-than 30d";
   };
 
+  # Serve Nix Cache
+  services.nix-serve = {
+    enable = true;
+    secretKeyFile = "/var/cache-priv-key.pem";
+  };
+  services.nginx = {
+    enable = true;
+    recommendedProxySettings = true;
+    virtualHosts = {
+      "lxc-builder.lan" = {
+        locations."/".proxyPass = "http://${config.services.nix-serve.bindAddress}:${toString config.services.nix-serve.port}";
+      };
+    };
+  };
+
   system.stateVersion = "25.05";
 }

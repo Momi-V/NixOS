@@ -87,7 +87,6 @@
   # Serve Nix Cache
   services.harmonia.cache = {
     enable = true;
-    signKeyPaths = [ "/var/lib/secrets/harmonia.secret" ];
   };
   services.caddy = {
     enable = true;

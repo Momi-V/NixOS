@@ -252,6 +252,12 @@
     # Nix Limit parallel build
     max-jobs = 16;
     cores = 16;
+    extra-substituters = [
+      "http://lxc-builder.lan"
+    ];
+    extra-trusted-public-keys = [
+      "lxc-builder.lan:eLvsN0IGdM1ZQTT1Hg/PbnIvNi1hlfPJvT4vtkEnF+E="
+    ];
   };
 
   # Allow unfree Software

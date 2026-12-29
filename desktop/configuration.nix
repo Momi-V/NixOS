@@ -253,7 +253,7 @@
     max-jobs = 16;
     cores = 16;
     extra-substituters = [
-      "http://lxc-builder.lan"
+      "http://lxc-builder.lan:5000"
     ];
   };
 

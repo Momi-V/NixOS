@@ -85,10 +85,9 @@
   };
 
   # Serve Nix Cache
-  services.nix-serve = {
+  services.harmonia.cache = {
     enable = true;
-    package = pkgs.nix-serve-ng;
-    secretKeyFile = "/var/cache-priv-key.pem";
+    signKeyPaths = [ "/var/cache-priv-key.pem" ];
   };
   services.nginx = {
     enable = true;

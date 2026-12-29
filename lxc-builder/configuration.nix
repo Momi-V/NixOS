@@ -89,14 +89,12 @@
     enable = true;
     signKeyPaths = [ "/var/cache-priv-key.pem" ];
   };
-  services.nginx = {
+  services.caddy = {
     enable = true;
-    recommendedProxySettings = true;
-    virtualHosts = {
-      "lxc-builder.lan" = {
-        locations."/".proxyPass = "http://${config.services.nix-serve.bindAddress}:${toString config.services.nix-serve.port}";
-      };
-    };
+    openFirewall = true;
+    virtualHosts."lxc-builder.lan".extraConfig = ''
+      reverse_proxy 127.0.0.1:5000
+    '';
   };
 
   system.stateVersion = "25.05";

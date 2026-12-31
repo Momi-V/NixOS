@@ -236,7 +236,7 @@
       chromium firefox jellyfin-desktop spotify vlc
       discord signal-desktop element-desktop
       github-desktop libreoffice thunderbird euro-office-desktopeditors
-      blender davinci-resolve-studio moonlight-qt unstable.protonup-qt
+      blender davinci-resolve-studio moonlight-qt
       amdgpu_top btop fastfetch screen mission-center krename
       kdePackages.filelight kdePackages.plasma-vault
       kdePackages.kcalc kdePackages.kcharselect kdePackages.skanpage meld
